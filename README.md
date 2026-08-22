@@ -4,8 +4,6 @@
 <img alt="reqres.in" src="media/screenshots/reqres.in.png">
 </p>
 
-> Test your front-end against a real API
-
 ## Содержание
 
 * [Используемый стек](#tools)
@@ -80,8 +78,6 @@ ____
 
 ## <img alt="Jenkins" height="25" src="media/logo/Jenkins.svg" width="25"/> [Сборка в Jenkins](https://jenkins.qa.guru/job/41-DEMAZAY-Diplom_API/)
 
-Пайплайн описан в `Jenkinsfile`: тесты запускаются внутри `withAllureUpload`, чтобы результаты уходили в Allure TestOps и джобу можно было стартовать из TestOps. В Jenkins джоба должна быть типа **Pipeline** (Pipeline script from SCM).
-
 Для запуска сборки необходимо перейти в раздел **Собрать с параметрами** и нажать кнопку **Собрать**.
 
 <p align="center">
@@ -117,24 +113,12 @@ ____
 <a href="https://jenkins.qa.guru/job/41-DEMAZAY-Diplom_API/2/allure/"><img title="Allure Overview Dashboard" src="media/screenshots/allure.png"></a>
 </p>
 
-После прогона отчёт собирается командой:
-
-```
-gradle allureServe
-```
-
-В отчёте тесты сгруппированы по `@Epic` / `@Feature` / `@Story`.  
-У каждого сценария есть `@DisplayName`, `@Owner` и `@Severity`.  
-К шагам прикладываются request/response вложения REST Assured.
-
 ____
 <a id="allure-testops"></a>
 
 ## <img src="media/logo/Allure_TO.svg" width="25" height="25" alt="Allure TestOps"/> Интеграция с [Allure TestOps](https://allure.qa.guru/project/5347/dashboards)
 
 На Dashboard в Allure TestOps видна статистика количества тестов: сколько из них добавлены и проходятся вручную, сколько автоматизированы. Новые тесты, а также результаты прогона приходят по интеграции при каждом запуске сборки.
-
-Запуск тестов из Allure TestOps идёт через Jenkins: в `Jenkinsfile` шаг `withAllureUpload` загружает результаты в проект `5347` и делает джобу доступной для запуска из TestOps. Джоба должна быть типа **Pipeline** (Pipeline script from SCM, скрипт `Jenkinsfile`), в настройках проекта Allure TestOps — интеграция с [Jenkins-джобой](https://jenkins.qa.guru/job/41-DEMAZAY-Diplom_API/). После этого в TestOps можно выбрать тест-кейсы и запустить прогон кнопкой Launch.
 
 ### Allure TestOps Dashboard
 
