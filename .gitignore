@@ -1,0 +1,11 @@
+.gradle/
+build/
+.idea/
+*.iml
+*.ipr
+*.iws
+*.log
+out/
+shelf/
+
+../../../../IdeaProjects/API-Testing-Diplom/src/test/resources/auth.properties
